@@ -31,54 +31,6 @@ export function LinkedInIcon({ className = "h-5 w-5", ...props }: IconProps) {
   );
 }
 
-export function InstagramIcon({ className = "h-5 w-5", ...props }: IconProps) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.9"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      className={className}
-      {...props}
-    >
-      <rect width="18" height="18" x="3" y="3" rx="5" />
-      <circle cx="12" cy="12" r="4" />
-      <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none" />
-    </svg>
-  );
-}
-
-export function XBrandIcon({ className = "h-5 w-5", ...props }: IconProps) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      aria-hidden="true"
-      className={className}
-      {...props}
-    >
-      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.45-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77Z" />
-    </svg>
-  );
-}
-
-export function YouTubeIcon({ className = "h-5 w-5", ...props }: IconProps) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      aria-hidden="true"
-      className={className}
-      {...props}
-    >
-      <path d="M21.58 7.19a2.51 2.51 0 0 0-1.77-1.78C18.25 5 12 5 12 5s-6.25 0-7.81.41a2.51 2.51 0 0 0-1.77 1.78A26.1 26.1 0 0 0 2 12a26.1 26.1 0 0 0 .42 4.81 2.51 2.51 0 0 0 1.77 1.78C5.75 19 12 19 12 19s6.25 0 7.81-.41a2.51 2.51 0 0 0 1.77-1.78A26.1 26.1 0 0 0 22 12a26.1 26.1 0 0 0-.42-4.81ZM10 15V9l5.2 3L10 15Z" />
-    </svg>
-  );
-}
-
 export function SocialIcon({
   platform,
   className = "h-5 w-5",
@@ -91,11 +43,5 @@ export function SocialIcon({
       return <GitHubIcon className={className} />;
     case "linkedin":
       return <LinkedInIcon className={className} />;
-    case "instagram":
-      return <InstagramIcon className={className} />;
-    case "x":
-      return <XBrandIcon className={className} />;
-    case "youtube":
-      return <YouTubeIcon className={className} />;
   }
 }

@@ -31,8 +31,8 @@ export function AboutSection() {
         <SectionHeading
           index="01"
           eyebrow="About Me"
-          title="Engineering across systems, signals, and software."
-          description="Concise snapshot of my academic foundation, technical curiosity, core strengths, and the kind of engineering work I am excited to build next."
+          title="Engineering across AI, data, and software."
+          description="A concise snapshot of my academic foundation, technical interests, core strengths, and the engineering roles I am excited to pursue next."
         />
 
         <div className="mt-12 grid items-start gap-8 lg:grid-cols-12">

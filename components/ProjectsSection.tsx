@@ -15,23 +15,27 @@ import { SectionHeading } from "./SectionHeading";
 
 type FilterOption = "All" | ProjectCategory;
 
-const FILTER_OPTIONS: FilterOption[] = [
-  "All",
-  "Systems & C",
-  "AI & DSP",
-  "Full-Stack",
-];
-
 export function ProjectsSection() {
   const [selectedCategory, setSelectedCategory] = useState<FilterOption>("All");
   const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
 
   const hasSampleProjects = PROJECTS.some((project) => project.isSample);
 
+  const filterOptions = useMemo<FilterOption[]>(() => {
+    const categories = Array.from(
+      new Set(PROJECTS.map((project) => project.category))
+    );
+    return categories.length > 1 ? ["All", ...categories] : [];
+  }, []);
+
   const filteredProjects = useMemo(() => {
-    if (selectedCategory === "All") return PROJECTS;
+    if (selectedCategory === "All" || filterOptions.length === 0) {
+      return PROJECTS;
+    }
     return PROJECTS.filter((project) => project.category === selectedCategory);
-  }, [selectedCategory]);
+  }, [selectedCategory, filterOptions.length]);
+
+  const isSingleCard = filteredProjects.length === 1;
 
   return (
     <section id="projects" className="scroll-mt-16 py-20 sm:py-24">
@@ -41,40 +45,42 @@ export function ProjectsSection() {
             index="03"
             eyebrow="Projects"
             title="Selected engineering builds & case studies."
-            description="Every card captures the problem solved, my direct contribution, tech stack, and clickable links. Click any project for the full breakdown."
+            description="Every card captures the problem solved, my direct contribution, tech stack, and key highlights. Click any project for the full breakdown."
           />
 
-          {/* Category filter pills */}
-          <div
-            role="tablist"
-            aria-label="Filter projects by category"
-            className="flex flex-wrap gap-1.5 rounded-xl border border-border bg-surface-muted/70 p-1.5"
-          >
-            {FILTER_OPTIONS.map((option) => {
-              const isActive = selectedCategory === option;
-              return (
-                <button
-                  key={option}
-                  type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  onClick={() => setSelectedCategory(option)}
-                  className={`relative cursor-pointer rounded-lg px-3 py-1.5 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:text-sm ${
-                    isActive ? "text-ink" : "text-ink-muted hover:text-ink"
-                  }`}
-                >
-                  {isActive ? (
-                    <motion.span
-                      layoutId="project-filter-pill"
-                      transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                      className="absolute inset-0 rounded-lg border border-border bg-surface shadow-xs"
-                    />
-                  ) : null}
-                  <span className="relative z-10">{option}</span>
-                </button>
-              );
-            })}
-          </div>
+          {/* Category filter pills — only shown when multiple categories exist */}
+          {filterOptions.length > 1 ? (
+            <div
+              role="tablist"
+              aria-label="Filter projects by category"
+              className="flex flex-wrap gap-1.5 rounded-xl border border-border bg-surface-muted/70 p-1.5"
+            >
+              {filterOptions.map((option) => {
+                const isActive = selectedCategory === option;
+                return (
+                  <button
+                    key={option}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => setSelectedCategory(option)}
+                    className={`relative cursor-pointer rounded-lg px-3 py-1.5 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:text-sm ${
+                      isActive ? "text-ink" : "text-ink-muted hover:text-ink"
+                    }`}
+                  >
+                    {isActive ? (
+                      <motion.span
+                        layoutId="project-filter-pill"
+                        transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                        className="absolute inset-0 rounded-lg border border-border bg-surface shadow-xs"
+                      />
+                    ) : null}
+                    <span className="relative z-10">{option}</span>
+                  </button>
+                );
+              })}
+            </div>
+          ) : null}
         </div>
 
         {hasSampleProjects ? (
@@ -92,10 +98,15 @@ export function ProjectsSection() {
           </div>
         ) : null}
 
-        <div className="mt-10 grid gap-6 md:grid-cols-2">
+        <div
+          className={`mt-10 grid gap-6 ${
+            isSingleCard ? "mx-auto max-w-2xl" : "md:grid-cols-2"
+          }`}
+        >
           {filteredProjects.map((project, index) => {
+            const githubUrl = project.githubUrl?.trim() || null;
             const demoUrl = project.demoUrl?.trim() || null;
-            const visibleStack = project.techStack.slice(0, 5);
+            const visibleStack = project.techStack.slice(0, 6);
             const extraCount = project.techStack.length - visibleStack.length;
 
             return (
@@ -119,7 +130,11 @@ export function ProjectsSection() {
                     src={project.imageSrc}
                     alt={project.imageAlt}
                     fill
-                    sizes="(max-width: 768px) 100vw, 50vw"
+                    sizes={
+                      isSingleCard
+                        ? "(max-width: 768px) 100vw, 672px"
+                        : "(max-width: 768px) 100vw, 50vw"
+                    }
                     className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                   />
                   <div
@@ -191,15 +206,17 @@ export function ProjectsSection() {
                       <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                     </button>
 
-                    <a
-                      href={project.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-border-strong bg-surface px-3 text-xs font-medium text-ink transition-colors hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-                    >
-                      <GitHubIcon className="h-3.5 w-3.5" />
-                      GitHub
-                    </a>
+                    {githubUrl ? (
+                      <a
+                        href={githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-border-strong bg-surface px-3 text-xs font-medium text-ink transition-colors hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                      >
+                        <GitHubIcon className="h-3.5 w-3.5" />
+                        GitHub
+                      </a>
+                    ) : null}
 
                     {demoUrl ? (
                       <a

@@ -30,6 +30,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
     };
   }, [project, onClose]);
 
+  const githubUrl = project?.githubUrl?.trim() || null;
   const demoUrl = project?.demoUrl?.trim() || null;
 
   return (
@@ -163,29 +164,33 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
               </div>
 
               {/* Links */}
-              <div className="mt-8 flex flex-wrap items-center gap-3 border-t border-border pt-6">
-                <a
-                  href={project.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex h-10 items-center gap-2 rounded-lg border border-border-strong bg-surface px-4 text-sm font-medium text-ink transition-colors hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-                >
-                  <GitHubIcon className="h-4 w-4" />
-                  View Source on GitHub
-                </a>
+              {githubUrl || demoUrl ? (
+                <div className="mt-8 flex flex-wrap items-center gap-3 border-t border-border pt-6">
+                  {githubUrl ? (
+                    <a
+                      href={githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex h-10 items-center gap-2 rounded-lg border border-border-strong bg-surface px-4 text-sm font-medium text-ink transition-colors hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                    >
+                      <GitHubIcon className="h-4 w-4" />
+                      View Source on GitHub
+                    </a>
+                  ) : null}
 
-                {demoUrl ? (
-                  <a
-                    href={demoUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex h-10 items-center gap-2 rounded-lg bg-accent px-4 text-sm font-semibold text-white transition-colors hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent dark:text-[#061210]"
-                  >
-                    Live Demo
-                    <ExternalLink className="h-4 w-4" aria-hidden="true" />
-                  </a>
-                ) : null}
-              </div>
+                  {demoUrl ? (
+                    <a
+                      href={demoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex h-10 items-center gap-2 rounded-lg bg-accent px-4 text-sm font-semibold text-white transition-colors hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent dark:text-[#061210]"
+                    >
+                      Live Demo
+                      <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                    </a>
+                  ) : null}
+                </div>
+              ) : null}
             </div>
           </motion.div>
         </div>

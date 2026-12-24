@@ -64,7 +64,7 @@ export function HeroSection() {
             </div>
 
             {/* Name */}
-            <h1 className="mt-6 font-display text-4xl font-bold tracking-tight text-ink sm:text-5xl lg:text-6xl">
+            <h1 className="mt-6 font-display text-3xl font-bold leading-[1.1] tracking-tight text-balance text-ink sm:text-4xl lg:text-[2.5rem] xl:text-[2.85rem]">
               {PROFILE.name}
             </h1>
 

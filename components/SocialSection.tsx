@@ -14,7 +14,7 @@ export function SocialSection() {
           index="05"
           eyebrow="Social & Professional Profiles"
           title="Follow my work across platforms."
-          description="Every profile URL lives in one central config file (data/portfolio.ts) so updates propagate across the navbar, hero, this section, and footer."
+          description="Connect with me on GitHub and LinkedIn, or send a direct message below."
         />
 
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -50,14 +50,14 @@ export function SocialSection() {
             </motion.a>
           ))}
 
-          {/* Balanced 6th card routing to Contact */}
+          {/* Balanced 3rd card routing to Contact */}
           <motion.a
             href="#contact"
             initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.3, delay: 0.25 }}
-            className="group flex h-full flex-col justify-between rounded-2xl border border-accent/35 bg-accent-soft/60 p-5 transition-colors hover:border-accent hover:bg-accent-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            transition={{ duration: 0.3, delay: SOCIAL_LINKS.length * 0.05 }}
+            className="group flex h-full flex-col justify-between rounded-2xl border border-accent/35 bg-accent-soft/60 p-5 transition-colors hover:border-accent hover:bg-accent-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:col-span-2 lg:col-span-1"
           >
             <div>
               <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-accent/30 bg-surface text-accent-ink">

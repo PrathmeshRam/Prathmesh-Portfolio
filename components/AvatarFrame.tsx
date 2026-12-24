@@ -16,7 +16,7 @@ export function AvatarFrame({
   src,
   alt,
   monogram,
-  label = "Prathmesh Ram",
+  label = "Prathmesh Ram Pasupuleti",
   sublabel = "Add photo → public/images/profile.jpg",
   aspect = "portrait",
   preload = false,

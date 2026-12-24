@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Code2, Database, Layers, Wrench } from "lucide-react";
+import { BrainCircuit, Code2, Layers, Wrench } from "lucide-react";
 import { SKILL_GROUPS, type SkillGroup } from "@/data/portfolio";
 import { SectionHeading } from "./SectionHeading";
 
@@ -11,8 +11,8 @@ function GroupIcon({ type }: { type: SkillGroup["icon"] }) {
       return <Code2 className="h-5 w-5" aria-hidden="true" />;
     case "frameworks":
       return <Layers className="h-5 w-5" aria-hidden="true" />;
-    case "databases":
-      return <Database className="h-5 w-5" aria-hidden="true" />;
+    case "ml":
+      return <BrainCircuit className="h-5 w-5" aria-hidden="true" />;
     case "tools":
       return <Wrench className="h-5 w-5" aria-hidden="true" />;
   }
@@ -28,8 +28,8 @@ export function SkillsSection() {
         <SectionHeading
           index="02"
           eyebrow="Skills & Technologies"
-          title="Tools I reach for when building and profiling."
-          description="Grouped by layer—from C/C++ and signal-processing math up through databases, web frameworks, and developer tooling. Edit anytime in data/portfolio.ts."
+          title="Tools I reach for when building and analysing."
+          description="Grouped by layer—from Python and C foundations through machine learning, data visualization, and full-stack web development."
         />
 
         <div className="mt-12 grid gap-5 md:grid-cols-2">
