@@ -29,7 +29,7 @@ export function AvatarFrame({
       {/* Subtle offset registration frame */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-2.5 -bottom-2.5 h-full w-full rounded-2xl border border-accent/25 bg-accent-soft/40"
+        className="pointer-events-none absolute inset-0 rounded-2xl border border-accent/25 bg-accent-soft/40"
       />
 
       {/* Main frame */}
