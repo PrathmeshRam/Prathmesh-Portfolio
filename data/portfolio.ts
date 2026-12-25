@@ -1,10 +1,6 @@
 export type ProjectCategory = "Full-Stack";
 
-export type TimelineCategory =
-  | "Experience"
-  | "Hackathon"
-  | "Award"
-  | "Certification";
+export type TimelineCategory = "Experience" | "Hackathon" | "Certification";
 
 export type SocialPlatform = "github" | "linkedin";
 
@@ -102,6 +98,8 @@ export interface TimelineEntry {
   summary: string;
   highlights: string[];
   credentialUrl?: string | null;
+  certificateImageSrc?: string | null;
+  certificateImageAlt?: string;
   isSample: boolean;
 }
 
@@ -303,78 +301,47 @@ export const PROJECTS: ProjectItem[] = [
 
 export const EXPERIENCE_TIMELINE: TimelineEntry[] = [
   {
-    id: "exp-internship-sample",
-    category: "Experience",
-    title: "Software Engineering Intern (Sample Entry)",
-    organization: "Your Company / Research Lab",
-    period: "May 2026 – Jul 2026",
-    location: "Remote / Hybrid",
+    id: "cert-infosys-oracle-2025",
+    category: "Certification",
+    title: "Oracle: Administration Workshop",
+    organization: "Infosys Springboard (Infosys Limited)",
+    period: "Mar 2025",
     summary:
-      "Replace this placeholder with your real internship or project role. Highlight concrete engineering deliverables and measurable outcomes.",
-    highlights: [
-      "Built and benchmarked core C/Python data-processing modules reducing latency.",
-      "Added automated unit tests and CI checks to catch regressions before merge.",
-      "Collaborated across code reviews, design specs, and weekly sprint demos.",
-    ],
-    isSample: true,
+      "Course completion certificate earned on 20 Mar 2025 (issued 21 Mar 2025; verifiable via QR / verify.onwingspan.com).",
+    highlights: [],
+    credentialUrl: null,
+    certificateImageSrc: "/images/cert-infosys-oracle-2025.jpg",
+    certificateImageAlt:
+      "Oracle: Administration Workshop completion certificate from Infosys Springboard",
+    isSample: false,
   },
   {
-    id: "exp-hackathon-sample",
+    id: "hackathon-industriai-2025",
     category: "Hackathon",
-    title: "National Systems & AI Hackathon — Finalist (Sample)",
-    organization: "Hackathon Organizer Name",
-    period: "Feb 2026",
-    location: "India",
+    title: "IndustriAI 24hr Hackathon",
+    organization: "Shaastra, IIT Madras · Shaastra 2025 (Fractal Frontiers)",
+    period: "Jan 2025",
     summary:
-      "Built a working real-time audio analysis prototype in 36 hours alongside a 4-member team.",
-    highlights: [
-      "Led signal-preprocessing pipeline and live demo integration.",
-      "Presented architecture trade-offs and live latency metrics to judges.",
-    ],
-    isSample: true,
+      "Certificate of participation in the 24-hour hackathon held 5–6 Jan 2025.",
+    highlights: [],
+    certificateImageSrc: "/images/cert-industriai-2025.jpg",
+    certificateImageAlt:
+      "IndustriAI 24hr Hackathon participation certificate from Shaastra 2025, IIT Madras",
+    isSample: false,
   },
   {
-    id: "exp-award-sample",
-    category: "Award",
-    title: "Competitive Programming / Technical Competition (Sample)",
-    organization: "University Tech Fest",
-    period: "Oct 2025",
-    location: "Campus / Online",
+    id: "hackathon-ingenium-2023",
+    category: "Hackathon",
+    title: "Ingenium-2k23 (Tantrotsav'23)",
+    organization: "Amrita Vishwa Vidyapeetham, Chennai · ASE (1st Year, CCE)",
+    period: "Apr 2023",
     summary:
-      "Placeholder for top-ranking contest results, dean's list honors, scholarships, or open-source recognition.",
-    highlights: [
-      "Solved algorithmic problems under strict time and memory constraints.",
-      "Mentored junior peers on C pointers, complexity analysis, and debugging.",
-    ],
-    isSample: true,
-  },
-  {
-    id: "exp-cert-sample-1",
-    category: "Certification",
-    title: "Machine Learning Specialization (Sample)",
-    organization: "Coursera / DeepLearning.AI",
-    period: "2025",
-    summary:
-      "Replace with your verified certificate issuer, completion year, and credential link.",
-    highlights: [
-      "Covered supervised learning, neural networks, optimization, and evaluation.",
-    ],
-    credentialUrl: null,
-    isSample: true,
-  },
-  {
-    id: "exp-cert-sample-2",
-    category: "Certification",
-    title: "Linux Systems & Embedded C Workshop (Sample)",
-    organization: "Training Institute / Platform",
-    period: "2024",
-    summary:
-      "Placeholder for hands-on systems, cloud, DSP, or database certifications.",
-    highlights: [
-      "Practiced memory profiling with Valgrind, Makefiles, and POSIX processes.",
-    ],
-    credentialUrl: null,
-    isSample: true,
+      "Certificate of participation in the technical event held 3–4 Apr 2023.",
+    highlights: [],
+    certificateImageSrc: "/images/cert-ingenium-2023.jpg",
+    certificateImageAlt:
+      "Ingenium-2k23 (Tantrotsav'23) participation certificate from Amrita Vishwa Vidyapeetham, Chennai",
+    isSample: false,
   },
 ];
 
